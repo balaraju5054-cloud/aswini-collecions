@@ -1,0 +1,633 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>About Us - Aswini Collections</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#faf8f7;
+color:#222;
+overflow-x:hidden;
+}
+
+/* HEADER */
+
+header{
+height:90px;
+background:white;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 5%;
+border-bottom:1px solid #eee;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.logo-icon{
+width:65px;
+height:65px;
+border-radius:50%;
+overflow:hidden;
+}
+
+.logo-icon img{
+width:100%;
+height:100%;
+object-fit:contain;
+}
+
+.logo-text h1{
+font-size:38px;
+font-family:'Cormorant Garamond',serif;
+color:#7b1037;
+}
+
+.logo-text p{
+font-size:12px;
+letter-spacing:4px;
+color:#777;
+}
+
+nav{
+display:flex;
+gap:35px;
+}
+
+nav a{
+text-decoration:none;
+color:#333;
+font-weight:500;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#8d2045;
+}
+
+nav a.active{
+color:#8d2045;
+}
+
+/* HERO */
+
+.about-hero{
+height:420px;
+
+background:
+linear-gradient(
+rgba(0,0,0,0.45),
+rgba(0,0,0,0.45)
+),
+
+url('about banner.png');
+
+background-size:cover;
+background-position:center;
+
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+}
+
+.about-hero h1{
+font-size:85px;
+font-family:'Cormorant Garamond',serif;
+margin-bottom:20px;
+}
+
+.about-hero p{
+font-size:22px;
+}
+
+/* ABOUT SECTION */
+
+.about-section{
+padding:100px 7%;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:70px;
+align-items:center;
+}
+
+/* TWO IMAGES */
+
+.about-images{
+display:flex;
+flex-direction:column;
+gap:35px;
+}
+
+/* IMAGE BOX */
+
+.about-image{
+overflow:hidden;
+border-radius:24px;
+
+transform-style:preserve-3d;
+
+transition:0.2s ease;
+
+box-shadow:
+0 10px 30px rgba(0,0,0,0.12),
+0 25px 60px rgba(0,0,0,0.18);
+
+perspective:1200px;
+
+cursor:pointer;
+}
+
+/* IMAGE */
+
+.about-image img{
+width:100%;
+display:block;
+border-radius:24px;
+
+transition:
+transform 0.15s linear,
+filter 0.3s ease;
+}
+
+/* SECOND IMAGE POSITION */
+
+.second-image{
+margin-left:60px;
+}
+
+/* CONTENT */
+
+.about-content small{
+letter-spacing:4px;
+color:#8d2045;
+font-weight:600;
+}
+
+.about-content h2{
+font-size:65px;
+font-family:'Cormorant Garamond',serif;
+margin:20px 0;
+line-height:1.1;
+}
+
+.about-content p{
+font-size:17px;
+line-height:2;
+color:#555;
+margin-bottom:20px;
+}
+
+/* STATS */
+
+.stats{
+padding:80px 7%;
+background:white;
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:25px;
+text-align:center;
+}
+
+.stat-box{
+padding:40px;
+border-radius:20px;
+background:#fff3f7;
+
+transition:0.4s;
+}
+
+.stat-box:hover{
+transform:translateY(-10px);
+box-shadow:0 20px 40px rgba(141,32,69,0.2);
+}
+
+.stat-box h2{
+font-size:55px;
+color:#8d2045;
+margin-bottom:10px;
+}
+
+.stat-box p{
+font-size:17px;
+color:#555;
+}
+
+/* FOOTER */
+
+footer{
+background:linear-gradient(135deg,#4d001d,#7b1037);
+padding:70px 5%;
+color:white;
+text-align:center;
+margin-top:60px;
+}
+
+footer h2{
+font-size:50px;
+font-family:'Cormorant Garamond',serif;
+margin-bottom:20px;
+}
+
+footer p{
+font-size:17px;
+line-height:1.8;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+.about-section{
+grid-template-columns:1fr;
+}
+
+.stats{
+grid-template-columns:1fr 1fr;
+}
+
+.about-hero h1{
+font-size:55px;
+}
+
+.about-content h2{
+font-size:45px;
+}
+
+.second-image{
+margin-left:0;
+}
+
+
+/* MOBILE HEADER */
+
+header{
+padding:15px 20px;
+flex-direction:column;
+height:auto;
+gap:15px;
+}
+
+/* LOGO */
+
+.logo{
+flex-direction:column;
+text-align:center;
+}
+
+.logo-text h1{
+font-size:32px;
+}
+
+.logo-text p{
+font-size:10px;
+letter-spacing:2px;
+}
+
+/* NAVBAR */
+
+nav{
+flex-wrap:wrap;
+justify-content:center;
+gap:15px;
+}
+
+nav a{
+font-size:14px;
+}
+}
+
+/* MOBILE MENU OVERRIDE */
+.hamburger {
+display: none;
+flex-direction: column;
+gap: 5px;
+cursor: pointer;
+z-index: 2000;
+}
+.hamburger .bar {
+width: 25px;
+height: 3px;
+background: #8d2045;
+transition: 0.3s;
+}
+@media(max-width: 1100px) {
+  header {
+    justify-content: space-between !important;
+    padding: 15px 5% !important;
+    flex-direction: row !important;
+    height: auto !important;
+  }
+  header .logo {
+    flex-direction: row !important;
+    text-align: left !important;
+  }
+  .hamburger {
+    display: flex !important;
+  }
+  header > nav {
+    position: fixed !important;
+    top: 0 !important;
+    right: -100% !important;
+    width: 250px !important;
+    height: 100vh !important;
+    background: white !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    padding-top: 100px !important;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.1) !important;
+    transition: 0.4s !important;
+    z-index: 1500 !important;
+    display: flex !important;
+    gap: 20px !important;
+  }
+  header > nav.active {
+    right: 0 !important;
+  }
+  header nav a {
+    font-size: 18px !important;
+    margin-bottom: 10px !important;
+  }
+  .header-right {
+    flex-direction: column !important;
+    gap: 15px !important;
+    margin-top: 20px !important;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+
+<div class="logo-icon">
+<img src="logo1.png">
+</div>
+
+<div class="logo-text">
+<h1>Aswini Collections</h1>
+<p>ELEGANCE IN EVERY THREAD</p>
+</div>
+
+</div>
+
+<nav>
+
+<a href="index.html">Home</a>
+<a href="about.html" class="active">About</a>
+<a href="sarees.html">Sarees</a>
+<a href="dresses.html">Dresses</a>
+<a href="accessories.html">Accessories</a>
+<a href="jewellery.html">Jewellery</a>
+<a href="handbags.html">Handbags</a>
+<a href="offers.html">Offers</a>
+
+</nav>
+
+<div class="hamburger" onclick="toggleMobileMenu()">
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+</div>
+</header>
+
+<!-- HERO -->
+
+<section class="about-hero">
+
+<div>
+
+<h1>About Us</h1>
+
+<p>Elegance Crafted For Every Woman</p>
+
+</div>
+
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section class="about-section">
+
+<div class="about-images">
+
+<div class="about-image">
+<img src="about.png">
+</div>
+
+<div class="about-image second-image">
+<img src="about2.png">
+</div>
+
+</div>
+
+<div class="about-content">
+
+<small>OUR STORY</small>
+
+<h2>
+Luxury Fashion
+Inspired By Indian Tradition
+</h2>
+
+<p>
+Aswini Collections brings together timeless elegance,
+premium quality fabrics, and modern fashion trends.
+Our collections are specially curated for women who
+love style, tradition, and confidence.
+</p>
+
+<p>
+From luxurious sarees to designer dresses and premium
+accessories, we create fashion that celebrates every woman.
+</p>
+
+</div>
+
+</section>
+
+<!-- STATS -->
+
+<section class="stats">
+
+<div class="stat-box">
+<h2>10K+</h2>
+<p>Happy Customers</p>
+</div>
+
+<div class="stat-box">
+<h2>500+</h2>
+<p>Premium Collections</p>
+</div>
+
+<div class="stat-box">
+<h2>5+</h2>
+<p>Years Experience</p>
+</div>
+
+<div class="stat-box">
+<h2>24/7</h2>
+<p>Customer Support</p>
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<h2>Aswini Collections</h2>
+
+<p>
+Premium ethnic fashion crafted with elegance and love.
+</p>
+
+</footer>
+
+<!-- 3D IMAGE EFFECT -->
+
+<script>
+
+const images = document.querySelectorAll('.about-image');
+
+images.forEach((image)=>{
+
+image.addEventListener('mousemove',(e)=>{
+
+const rect = image.getBoundingClientRect();
+
+const x = e.clientX - rect.left;
+const y = e.clientY - rect.top;
+
+const centerX = rect.width / 2;
+const centerY = rect.height / 2;
+
+const rotateY = ((x - centerX) / centerX) * 12;
+
+const rotateX = ((centerY - y) / centerY) * 12;
+
+image.style.transform = `
+perspective(1200px)
+rotateX(${rotateX}deg)
+rotateY(${rotateY}deg)
+scale(1.03)
+`;
+
+image.querySelector('img').style.transform =
+'scale(1.08)';
+
+});
+
+image.addEventListener('mouseleave',()=>{
+
+image.style.transform = `
+perspective(1200px)
+rotateX(0deg)
+rotateY(0deg)
+scale(1)
+`;
+
+image.querySelector('img').style.transform =
+'scale(1)';
+
+});
+
+});
+
+</script>
+
+<!-- MOBILE MENU SCRIPT -->
+<script>
+function toggleMobileMenu() {
+  const nav = document.querySelector('header > nav');
+  if(nav) {
+    nav.classList.toggle('active');
+  }
+}
+</script>
+
+<!-- RAZORPAY INTEGRATION -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+// Reusable payNow function for official Razorpay integration
+function payNow(amount, productName) {
+    var options = {
+        "key": "rzp_test_xxxxxxxxx", // Test key as requested
+        "amount": amount * 100, // Amount is in currency subunits. Default currency is INR. Hence, 50000 refers to 50000 paise
+        "currency": "INR",
+        "name": "Aswini Collections",
+        "description": "Payment for " + productName,
+        "image": "logo1.png", // Keep current UI/design unchanged
+        "handler": function (response){
+            // Show payment success popup after successful payment
+            alert("Payment Successful! 🎉\nPayment ID: " + response.razorpay_payment_id + "\nProduct: " + productName);
+            
+            // If they paid from cart, empty cart
+            if(productName === "Cart Checkout" && typeof cart !== 'undefined') {
+                cart = [];
+                updateCart();
+                closeCart();
+            }
+        },
+        "prefill": {
+            "name": "Customer",
+            "email": "customer@example.com",
+            "contact": "9999999999"
+        },
+        "theme": {
+            "color": "#8d2045" // Theme color as requested
+        }
+    };
+    var rzp1 = new Razorpay(options);
+    rzp1.on('payment.failed', function (response){
+            alert("Payment Failed! ❌\nReason: " + response.error.description);
+    });
+    rzp1.open();
+}
+
+// Override cart checkout to use Razorpay
+window.goToPayment = function() {
+    var totalElement = document.getElementById('cartTotal');
+    if(totalElement) {
+        var totalText = totalElement.innerText;
+        var total = parseInt(totalText.replace(/[^0-9]/g, ''));
+        if(total > 0) {
+            payNow(total, "Cart Checkout");
+        } else {
+            alert("Your cart is empty!");
+        }
+    }
+}
+</script>
+
+</body>
+
+</html>

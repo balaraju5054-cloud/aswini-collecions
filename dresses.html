@@ -1,0 +1,673 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dresses - Aswini Collections</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+transition:all 0.35s ease;
+}
+
+body{
+background:#fff7f4;
+overflow-x:hidden;
+color:#222;
+}
+
+/* HEADER */
+
+header{
+height:90px;
+background:rgba(255,255,255,0.75);
+backdrop-filter:blur(15px);
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 5%;
+border-bottom:1px solid rgba(255,255,255,0.3);
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.logo-icon{
+width:60px;
+height:60px;
+border-radius:50%;
+overflow:hidden;
+}
+
+.logo-icon img{
+width:100%;
+height:100%;
+object-fit:contain;
+}
+
+.logo-text h1{
+font-size:38px;
+font-family:'Cormorant Garamond',serif;
+color:#7b1037;
+}
+
+.logo-text p{
+font-size:12px;
+letter-spacing:4px;
+color:#777;
+}
+
+nav{
+display:flex;
+gap:35px;
+}
+
+nav a{
+text-decoration:none;
+color:#333;
+font-weight:500;
+}
+
+nav a.active{
+color:#8d2045;
+}
+
+/* HERO */
+
+.page-hero{
+height:350px;
+
+background:
+linear-gradient(
+rgba(0,0,0,0.4),
+rgba(0,0,0,0.4)
+),
+
+url('dresses-banner.jpg');
+
+background-size:cover;
+background-position:center;
+
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+}
+
+.page-hero h1{
+font-size:85px;
+font-family:'Cormorant Garamond',serif;
+margin-bottom:15px;
+}
+
+.page-hero p{
+font-size:20px;
+}
+
+/* PRODUCTS */
+
+.products{
+padding:90px 5%;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:60px;
+}
+
+.section-title h2{
+font-size:65px;
+font-family:'Cormorant Garamond',serif;
+}
+
+.product-grid{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:30px;
+}
+
+.product-card{
+background:white;
+border-radius:18px;
+overflow:hidden;
+
+box-shadow:
+0 10px 30px rgba(0,0,0,0.12),
+0 25px 60px rgba(0,0,0,0.18);
+
+transform-style:preserve-3d;
+transition:0.5s;
+}
+
+.product-card:hover{
+transform:
+rotateX(6deg)
+rotateY(-6deg)
+translateY(-12px);
+
+box-shadow:
+0 0 30px rgba(141,32,69,0.35);
+}
+
+/* IMAGE */
+
+.product-image{
+height:340px;
+overflow:hidden;
+position:relative;
+}
+
+.product-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:transform 0.8s ease;
+}
+
+.product-card:hover .product-image img{
+transform:scale(1.08);
+}
+
+/* CONTENT */
+
+.product-content{
+padding:22px;
+}
+
+.product-content h3{
+font-size:22px;
+margin-bottom:18px;
+}
+
+.price-row{
+display:flex;
+align-items:center;
+gap:12px;
+margin-bottom:18px;
+}
+
+.new-price{
+font-size:26px;
+font-weight:700;
+color:#8d2045;
+}
+
+.old-price{
+color:#999;
+text-decoration:line-through;
+}
+
+.rating{
+color:#ffb400;
+margin-bottom:20px;
+}
+
+.product-buttons{
+display:flex;
+gap:12px;
+}
+
+.add-btn,
+.buy-btn{
+flex:1;
+height:46px;
+border:none;
+border-radius:8px;
+font-weight:600;
+cursor:pointer;
+}
+
+.add-btn{
+background:#f3dbe3;
+color:#8d2045;
+}
+
+.buy-btn{
+background:#8d2045;
+color:white;
+box-shadow:
+0 8px 20px rgba(141,32,69,0.35);
+}
+
+.buy-btn:hover{
+transform:
+translateY(-5px)
+scale(1.03);
+}
+
+/* FOOTER */
+
+footer{
+background:linear-gradient(135deg,#4d001d,#7b1037);
+padding:70px 5%;
+color:white;
+margin-top:70px;
+text-align:center;
+}
+
+footer h2{
+font-size:50px;
+font-family:'Cormorant Garamond',serif;
+margin-bottom:20px;
+}
+
+footer p{
+font-size:17px;
+line-height:1.8;
+}
+
+@media(max-width:1200px){
+
+.product-grid{
+grid-template-columns:repeat(3,1fr);
+}
+
+}
+
+@media(max-width:768px){
+
+.product-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+.page-hero h1{
+font-size:55px;
+}
+
+nav{
+display:none;
+}
+
+}
+
+/* MOBILE MENU OVERRIDE */
+.hamburger {
+display: none;
+flex-direction: column;
+gap: 5px;
+cursor: pointer;
+z-index: 2000;
+}
+.hamburger .bar {
+width: 25px;
+height: 3px;
+background: #8d2045;
+transition: 0.3s;
+}
+@media(max-width: 1100px) {
+  header {
+    justify-content: space-between !important;
+    padding: 15px 5% !important;
+    flex-direction: row !important;
+    height: auto !important;
+  }
+  header .logo {
+    flex-direction: row !important;
+    text-align: left !important;
+  }
+  .hamburger {
+    display: flex !important;
+  }
+  header > nav {
+    position: fixed !important;
+    top: 0 !important;
+    right: -100% !important;
+    width: 250px !important;
+    height: 100vh !important;
+    background: white !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    padding-top: 100px !important;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.1) !important;
+    transition: 0.4s !important;
+    z-index: 1500 !important;
+    display: flex !important;
+    gap: 20px !important;
+  }
+  header > nav.active {
+    right: 0 !important;
+  }
+  header nav a {
+    font-size: 18px !important;
+    margin-bottom: 10px !important;
+  }
+  .header-right {
+    flex-direction: column !important;
+    gap: 15px !important;
+    margin-top: 20px !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+
+<div class="logo-icon">
+<img src="logo1.png">
+</div>
+
+<div class="logo-text">
+<h1>Aswini Collections</h1>
+<p>ELEGANCE IN EVERY THREAD</p>
+</div>
+
+</div>
+
+<nav>
+
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="sarees.html">Sarees</a>
+<a href="dresses.html" class="active">Dresses</a>
+
+</nav>
+
+<div class="hamburger" onclick="toggleMobileMenu()">
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+</div>
+</header>
+
+<section class="page-hero">
+
+<div>
+
+<h1>Luxury Dresses</h1>
+
+<p>Premium Fashion Collection</p>
+
+</div>
+
+</section>
+
+<section class="products">
+
+<div class="section-title">
+<h2>Our Dress Collection</h2>
+</div>
+
+<div class="product-grid">
+
+<!-- 10 PRODUCTS -->
+
+<div class="product-card">
+<div class="product-image">
+<img src="dress1.jpg">
+</div>
+<div class="product-content">
+<h3>Designer Gown</h3>
+<div class="price-row">
+<div class="new-price">₹4,999</div>
+<div class="old-price">₹6,999</div>
+</div>
+<div class="rating">★★★★★</div>
+<div class="product-buttons">
+<button class="add-btn">Add To Cart</button>
+<button class="buy-btn" onclick="payNow(4999, 'Designer Gown')">Buy Now</button>
+</div>
+</div>
+</div>
+
+<div class="product-card">
+<div class="product-image">
+<img src="dress2.jpg">
+</div>
+<div class="product-content">
+<h3>Anarkali Dress</h3>
+<div class="price-row">
+<div class="new-price">₹5,499</div>
+<div class="old-price">₹7,499</div>
+</div>
+<div class="rating">★★★★★</div>
+<div class="product-buttons">
+<button class="add-btn">Add To Cart</button>
+<button class="buy-btn" onclick="payNow(5499, 'Anarkali Dress')">Buy Now</button>
+</div>
+</div>
+</div>
+
+<div class="product-card">
+<div class="product-image">
+<img src="dress3.jpg">
+</div>
+<div class="product-content">
+<h3>Party Wear Dress</h3>
+<div class="price-row">
+<div class="new-price">₹3,999</div>
+<div class="old-price">₹5,999</div>
+</div>
+<div class="rating">★★★★★</div>
+<div class="product-buttons">
+<button class="add-btn">Add To Cart</button>
+<button class="buy-btn" onclick="payNow(3999, 'Party Wear Dress')">Buy Now</button>
+</div>
+</div>
+</div>
+
+<div class="product-card">
+<div class="product-image">
+<img src="dress4.jpg">
+</div>
+<div class="product-content">
+<h3>Wedding Gown</h3>
+<div class="price-row">
+<div class="new-price">₹8,999</div>
+<div class="old-price">₹10,999</div>
+</div>
+<div class="rating">★★★★★</div>
+<div class="product-buttons">
+<button class="add-btn">Add To Cart</button>
+<button class="buy-btn" onclick="payNow(8999, 'Wedding Gown')">Buy Now</button>
+</div>
+</div>
+</div>
+
+<div class="product-card">
+<div class="product-image">
+<img src="dress5.jpg">
+</div>
+<div class="product-content">
+<h3>Ethnic Dress</h3>
+<div class="price-row">
+<div class="new-price">₹4,499</div>
+<div class="old-price">₹6,499</div>
+</div>
+<div class="rating">★★★★★</div>
+<div class="product-buttons">
+<button class="add-btn">Add To Cart</button>
+<button class="buy-btn" onclick="payNow(4499, 'Ethnic Dress')">Buy Now</button>
+</div>
+</div>
+</div>
+
+<div class="product-card">
+<div class="product-image">
+<img src="dress6.jpg">
+</div>
+<div class="product-content">
+<h3>Traditional Dress</h3>
+<div class="price-row">
+<div class="new-price">₹5,999</div>
+<div class="old-price">₹7,999</div>
+</div>
+<div class="rating">★★★★★</div>
+<div class="product-buttons">
+<button class="add-btn">Add To Cart</button>
+<button class="buy-btn" onclick="payNow(5999, 'Traditional Dress')">Buy Now</button>
+</div>
+</div>
+</div>
+
+<div class="product-card">
+<div class="product-image">
+<img src="dress7.jpg">
+</div>
+<div class="product-content">
+<h3>Luxury Dress</h3>
+<div class="price-row">
+<div class="new-price">₹6,999</div>
+<div class="old-price">₹8,999</div>
+</div>
+<div class="rating">★★★★★</div>
+<div class="product-buttons">
+<button class="add-btn">Add To Cart</button>
+<button class="buy-btn" onclick="payNow(6999, 'Luxury Dress')">Buy Now</button>
+</div>
+</div>
+</div>
+
+<div class="product-card">
+<div class="product-image">
+<img src="dress8.jpg">
+</div>
+<div class="product-content">
+<h3>Premium Outfit</h3>
+<div class="price-row">
+<div class="new-price">₹4,999</div>
+<div class="old-price">₹6,999</div>
+</div>
+<div class="rating">★★★★★</div>
+<div class="product-buttons">
+<button class="add-btn">Add To Cart</button>
+<button class="buy-btn" onclick="payNow(4999, 'Premium Outfit')">Buy Now</button>
+</div>
+</div>
+</div>
+
+<div class="product-card">
+<div class="product-image">
+<img src="dress9.jpg">
+</div>
+<div class="product-content">
+<h3>Modern Dress</h3>
+<div class="price-row">
+<div class="new-price">₹5,499</div>
+<div class="old-price">₹7,499</div>
+</div>
+<div class="rating">★★★★★</div>
+<div class="product-buttons">
+<button class="add-btn">Add To Cart</button>
+<button class="buy-btn" onclick="payNow(5499, 'Modern Dress')">Buy Now</button>
+</div>
+</div>
+</div>
+
+<div class="product-card">
+<div class="product-image">
+<img src="dress10.jpg">
+</div>
+<div class="product-content">
+<h3>Festival Dress</h3>
+<div class="price-row">
+<div class="new-price">₹7,999</div>
+<div class="old-price">₹9,999</div>
+</div>
+<div class="rating">★★★★★</div>
+<div class="product-buttons">
+<button class="add-btn">Add To Cart</button>
+<button class="buy-btn" onclick="payNow(7999, 'Festival Dress')">Buy Now</button>
+</div>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<h2>Aswini Collections</h2>
+
+<p>
+Luxury Fashion Crafted With Elegance & Style.
+</p>
+
+</footer>
+
+<!-- MOBILE MENU SCRIPT -->
+<script>
+function toggleMobileMenu() {
+  const nav = document.querySelector('header > nav');
+  if(nav) {
+    nav.classList.toggle('active');
+  }
+}
+</script>
+
+<!-- RAZORPAY INTEGRATION -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+// Reusable payNow function for official Razorpay integration
+function payNow(amount, productName) {
+    var options = {
+        "key": "rzp_test_xxxxxxxxx", // Test key as requested
+        "amount": amount * 100, // Amount is in currency subunits. Default currency is INR. Hence, 50000 refers to 50000 paise
+        "currency": "INR",
+        "name": "Aswini Collections",
+        "description": "Payment for " + productName,
+        "image": "logo1.png", // Keep current UI/design unchanged
+        "handler": function (response){
+            // Show payment success popup after successful payment
+            alert("Payment Successful! 🎉\nPayment ID: " + response.razorpay_payment_id + "\nProduct: " + productName);
+            
+            // If they paid from cart, empty cart
+            if(productName === "Cart Checkout" && typeof cart !== 'undefined') {
+                cart = [];
+                updateCart();
+                closeCart();
+            }
+        },
+        "prefill": {
+            "name": "Customer",
+            "email": "customer@example.com",
+            "contact": "9999999999"
+        },
+        "theme": {
+            "color": "#8d2045" // Theme color as requested
+        }
+    };
+    var rzp1 = new Razorpay(options);
+    rzp1.on('payment.failed', function (response){
+            alert("Payment Failed! ❌\nReason: " + response.error.description);
+    });
+    rzp1.open();
+}
+
+// Override cart checkout to use Razorpay
+window.goToPayment = function() {
+    var totalElement = document.getElementById('cartTotal');
+    if(totalElement) {
+        var totalText = totalElement.innerText;
+        var total = parseInt(totalText.replace(/[^0-9]/g, ''));
+        if(total > 0) {
+            payNow(total, "Cart Checkout");
+        } else {
+            alert("Your cart is empty!");
+        }
+    }
+}
+</script>
+
+</body>
+</html>
